@@ -45,6 +45,23 @@ require("mdx").setup({
 })
 ```
 
+## Features
+
+- `*.mdx` → `mdx` filetype, parsed with the `markdown` tree-sitter parser
+- JSX component blocks (`<Card>...</Card>`) and inline component tags
+  (`<Link>`) highlighted as javascript
+- `import` / `export` statements highlighted as javascript
+- JSX expression containers (`{count}`) highlighted as javascript
+- Code fences, yaml/toml frontmatter injected as usual in markdown
+- Folding and section highlighting via the builtin markdown queries
+- Plain `.md` buffers are completely unaffected (queries are applied
+  per-buffer)
+
+Required parsers: `markdown`, `markdown_inline` (highlighting) and
+`javascript` (JSX). Optional: `html`, `yaml`, `toml`, `latex`.
+
+Run `:checkhealth mdx` to verify your setup.
+
 ## Status
 
 Work in progress — see `tmp/PLAN.md` for the roadmap.
