@@ -14,6 +14,8 @@ Reuses the `markdown` tree-sitter parser and adds injection queries so
 JSX expressions, JSX elements, `import`/`export` statements and
 frontmatter are highlighted correctly inside `.mdx` files.
 
+<!-- toc -->
+
 ## Requirements
 
 - Neovim >= 0.10
