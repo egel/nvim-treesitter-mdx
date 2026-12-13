@@ -78,7 +78,7 @@ function tests.edge_mdx()
   local js = parser:children().javascript
   local regions = js:included_regions() or {}
   local texts = {}
-  for i, regions_per_tree in pairs(regions) do
+  for _, regions_per_tree in pairs(regions) do
     for _, r in ipairs(regions_per_tree) do
       texts[#texts + 1] = get_lines_text(0, r)
     end
@@ -127,7 +127,10 @@ end
 function tests.queries_shipped()
   local q = require("mdx").parser_opts()
   assert_true(q.injections.markdown ~= nil, "parser_opts(): markdown injection text present")
-  assert_true(q.injections.markdown_inline ~= nil, "parser_opts(): markdown_inline injection text present")
+  assert_true(
+    q.injections.markdown_inline ~= nil,
+    "parser_opts(): markdown_inline injection text present"
+  )
 end
 
 for name, fn in pairs(tests) do

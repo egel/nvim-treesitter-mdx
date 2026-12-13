@@ -1,4 +1,12 @@
-# nvim-treesitter-mdx
+<div align="center">
+
+<img src=".github/assets/banner.svg" alt="nvim-treesitter-mdx — MDX syntax support for Neovim, powered by tree-sitter" width="100%"/>
+
+[![Neovim](https://img.shields.io/badge/Neovim%20%3E%3D%200.10-0e1525?style=flat-square&logo=neovim&logoColor=83d8a3)](https://neovim.io/)
+[![License](https://img.shields.io/badge/License-Apache%202.0-0e1525?style=flat-square)](LICENSE)
+[![Lua](https://img.shields.io/badge/Made%20with-Lua-0e1525?style=flat-square&logo=lua&logoColor=4fc3f7)](<>)
+
+</div>
 
 MDX (markdown + JSX) syntax support for Neovim, powered by tree-sitter.
 
@@ -61,6 +69,18 @@ Required parsers: `markdown`, `markdown_inline` (highlighting) and
 `javascript` (JSX). Optional: `html`, `yaml`, `toml`, `latex`.
 
 Run `:checkhealth mdx` to verify your setup.
+
+## Development
+
+```sh
+make test     # run the test suite (nvim -l tests/run.lua)
+make lint     # luacheck
+make format   # stylua
+```
+
+## License
+
+Apache-2.0 — see [LICENSE](LICENSE).
 
 ## Status
 

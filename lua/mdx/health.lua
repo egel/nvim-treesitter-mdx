@@ -75,7 +75,9 @@ function M.check()
     if #queries > 0 then
       ok("queries found: " .. queries[1])
     else
-      error("queries/mdx/injections.scm not found on the runtimepath — plugin installation is broken")
+      error(
+        "queries/mdx/injections.scm not found on the runtimepath — plugin installation is broken"
+      )
     end
   end
 
