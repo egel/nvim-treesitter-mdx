@@ -13,10 +13,15 @@
   (#lua-match? @injection.content "^<[A-Z]")
   (#set! injection.language "javascript"))
 
-;; Regular HTML tags → html (runtime markdown_inline behavior)
+;; Regular HTML tags → html (runtime markdown_inline behavior),
+;; except JSX component tags (uppercase first letter), which are
+;; claimed by the javascript pattern above.
+;; NOTE: there is no `not-lua-match?` predicate in core, so the guard is
+;; expressed as a positive match on lowercase tag names.
 ((html_tag) @injection.content
   (#set! injection.language "html")
-  (#set! injection.combined))
+  (#set! injection.combined)
+  (#lua-match? @injection.content "^<[a-z]"))
 
 ;; Latex spans → latex (runtime markdown_inline behavior)
 ((latex_block) @injection.content

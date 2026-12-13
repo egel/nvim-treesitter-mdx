@@ -26,14 +26,18 @@
   (#offset! @injection.content 1 0 -1 0)
   (#set! injection.include-children))
 
-;; Inline markdown → markdown_inline, except MDX-only constructs
-;; (import/export statements and JSX expression paragraphs), which are
-;; claimed by the javascript patterns below.
+;; Inline markdown → markdown_inline.
+;;
+;; NOTE: this intentionally matches ALL inline nodes, including
+;; import/export/{...} lines that also get javascript injections below.
+;; Core has no negative-match predicate (`#not-lua-match?` does not exist,
+;; and Vim-regex `\@!` assertions are defeated by backtracking), but the
+;; overlap is harmless: the markdown_inline highlight query applies no
+;; captures to plain javascript text, so the javascript tree renders those
+;; lines. The same is NOT true for html injections, which are guarded
+;; positively in `injections-markdown_inline.scm`.
 ([(inline) (pipe_table_cell)] @injection.content
-  (#set! injection.language "markdown_inline")
-  (#not-lua-match? @injection.content "^%s*import%s")
-  (#not-lua-match? @injection.content "^%s*export%s")
-  (#not-lua-match? @injection.content "^%s*%{"))
+  (#set! injection.language "markdown_inline"))
 
 ;; MDX: import statements → javascript
 ((inline) @injection.content
