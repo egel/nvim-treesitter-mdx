@@ -10,4 +10,9 @@ vim.bo.commentstring = "<!-- %s -->"
 vim.opt_local.wrap = true
 vim.opt_local.linebreak = true
 
+-- Attach the treesitter parser with MDX injection queries.
+-- `attach()` restarts the parser if the highlighter already attached, so
+-- order relative to `vim.treesitter`'s autostart does not matter.
+pcall(require("mdx").attach, vim.api.nvim_get_current_buf())
+
 return M
