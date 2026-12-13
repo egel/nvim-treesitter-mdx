@@ -1,0 +1,18 @@
+# scratch / planning files
+tmp/
+
+# build artifacts
+/build/
+*.so
+
+# lua / rock packaging
+*.rock
+/lua_modules/
+/.luarocks/
+
+# test & tooling
+/.luacheckcache/
+/test-runner/
+
+# environment
+.DS_Store
